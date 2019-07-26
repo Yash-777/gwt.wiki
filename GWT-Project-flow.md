@@ -91,7 +91,7 @@ com.example.foo.public « Static resources that are loaded programmatically by G
 #### [Deploying](http://www.gwtproject.org/doc/latest/DevGuideDeploying.html)
 
 > `HostFile.html` with [nocache](https://stackoverflow.com/questions/49547/how-do-we-control-web-page-caching-across-all-browsers)
-```hhtml
+```html
 <html>
   <head>
     <META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
@@ -112,6 +112,24 @@ com.example.foo.public « Static resources that are loaded programmatically by G
 > Server architecture Services: `com.example.foo.server::MyServiceImpl`
 
 Every service implementation is ultimately a servlet, but rather than extending HttpServlet, it extends RemoteServiceServlet instead. RemoteServiceServlet automatically handles **serialization of the data being passed between the client and the server** and invoking the intended method in your service implementation.
+
+#### RPC Communication Workflow - GWT [Serializing Java objects](http://www.gwtproject.org/doc/latest/tutorial/RPC.html#serialize)
+
+According to GWT RPC all the service method parameters and return types be **serializable**.
+
+[Serializable model classes](https://www.tutorialspoint.com/gwt/gwt_rpc_communication) must contain in both Client & Server Side:
+```java
+class String implements java.io.Serializable {}
+```
+[Serialization Methods](http://www.gwtproject.org/javadoc/latest/serialized-form.html#Serialization Methods)
+```java
+private void readObject(java.io.ObjectInputStream stream)
+                 throws java.io.IOException, java.lang.ClassNotFoundException
+
+private void writeObject(java.io.ObjectOutputStream stream)
+                  throws java.io.IOException
+```
+
 
 To automatically load your service implementation, configure your servlet in your `web.xml`. Configure Tomcat GWT services in `web.xml` and `url-pattern` to GWT module services
 ```xml
@@ -153,6 +171,39 @@ War Application generated `index.html`
     </head>
     <body></body>
 </html>
+```
+
+#### XML Element Reference of `MyModuleGWT.gwt.xml`
+
+ * [@RemoteServiceRelativePath](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/rpc/RemoteServiceRelativePath.html)("gwtRPCCall1"): form using this annotation we can avoid entry in module xml file as `<servlet path="_url-path_" class="_classname_" />`
+
+```java
+@RemoteServiceRelativePath("gwtRPCCall1")
+public interface MyService extends RemoteService {
+
+}
+```
+ * [`Renaming modules`](http://www.gwtproject.org/doc/latest/DevGuideOrganizingProjects.html#Renaming modules): ` rename-to` attribute is used to have a shorter module name rather than the long, fully-qualified name. form this we can speed up development compilations.
+
+  > NOTE: by default this directory would be the long, fully-qualified module name `com.example.foo.MyModuleGWT`. However, in our GWT module XML file we used the `rename-to="renamedModuleURLPath"` attribute to shorten it to a nice name
+
+```xml
+<!-- OLD URL: http://localhost:8080/HostedAppNme/com.example.foo/MyModuleGWT.nocache.js -->
+<!-- New URL: http://localhost:8080/HostedAppNme/gwtRPCCall1/MyModuleGWT.nocache.js -->
+
+<!-- com.example.foo.MyModuleGWT.gwt.xml -->
+<module rename-to="renamedModuleURLPath">
+  <!-- As we are using @RemoteServiceRelativePath("gwtRPCCall1") no need of servlet path entry here -->
+  <!-- <servlet path="/gwtRPCCall1"    class="com.example.foo.server.MyServiceImpl" /> -->
+</module>
+ 
+<web-app> <!-- web.xml --> 
+  <servlet> <!-- GWT Servlet and mappings -->
+    <servlet-name>gwtRPCCall1</servlet-name> <!-- @RemoteServiceRelativePath("gwtRPCCall1") -->
+	<servlet-class>com.example.foo.server.MyServiceImpl</servlet-class>
+	<url-pattern>/gwtRPCCall1/firstService</url-pattern>
+  </servlet>
+<web-app>
 ```
 
 ----
@@ -213,4 +264,42 @@ class RPCCallonSucess {
         return uRL;
     }
 }
+```
+
+------
+
+#### Maven [Plugin for GWT](https://tbroyer.github.io/gwt-maven-plugin/usage.html)
+Add the plugin to your POM, enabling extensions to get the new [packagings](https://tbroyer.github.io/gwt-maven-plugin/lifecycles.html), and configuring your module name:
+
+```xml
+<build>
+  <finalName>GWTApp</finalName>
+<plugins>
+<plugin>
+  <groupId>net.ltgt.gwt.maven</groupId>
+  <artifactId>gwt-maven-plugin</artifactId>
+  <version>1.0-rc-10</version>
+  <extensions>true</extensions>
+  <executions> <!-- Set your <packaging> to either gwt-lib or gwt-app -->
+    <execution> <!-- gwt-lib  Phase:generate-resources -->
+      <id>phase1</id> <phase>generate-resources</phase>
+    </execution>
+    <execution> <!-- gwt-lib  Phase:process-resources -->
+      <id>phase2</id> <phase>process-resources</phase>
+    </execution>
+    <execution><!-- gwt-lib  Bindings:gwt:package-lib -->
+      <goals>
+        <goal>compile</goal> <goal>package-lib</goal>
+      </goals>
+    </execution>
+  </executions>
+  <configuration>
+    <moduleName>com.example.foo.MyModuleGWT</moduleName>
+    <runTarget>/gwtRPCCall1/HostFile.html</runTarget>
+
+    <hostedWebapp>${project.build.directory}/${project.build.finalName}</hostedWebapp>
+    <style>PRETTY</style>
+  </configuration>
+
+</plugin></plugins></build>
 ```
