@@ -13,29 +13,29 @@ Example of Button.addListener(), EventDispatcher.registerEventListener(),dispatc
 ```java
 package com.example.foo.events
 public class MyEvent implements Event {
-	static final EventId ID = new EventId("com.example.foo.events.MyEvent");
-	public EventId getId() {
-		return ID;
-	}
+    static final EventId ID = new EventId("com.example.foo.events.MyEvent");
+    public EventId getId() {
+        return ID;
+    }
 }
 
 //Class1 - ObjectInitialized
 EventDispatcher.registerEventListener(MyEvent.ID, new Listener() {
-	public void handleEvent(Event e) {
-		if (e instanceof MyEvent) {
-			// ...
-			return;
-		}
-	}
+    public void handleEvent(Event e) {
+        if (e instanceof MyEvent) {
+            // ...
+            return;
+        }
+    }
 });
 Button saveButton = new I18nButton("SAVE");
 saveButton.setId("saveButton");
 // AddListener Adapter (OR) Listen for mouse events on the Save button.
-saveButton.addListener(new ButtonListenerAdapter() {    //| saveButton.addClickHandler(new ClickHandler() {
-	public void onClick(Button button, EventObject e) { //|   public void onClick(ClickEvent event) {
-		// ...                                          //| 	// ....
-	}// we can multiple onMouseOver,onMouseOut..        //|   }
-});                                                     //| });
+saveButton.addListener(new ButtonListenerAdapter() {    | saveButton.addClickHandler(new ClickHandler() {
+    public void onClick(Button button, EventObject e) { |   public void onClick(ClickEvent event) {
+        // ...                                          |     // ....
+    }// we can multiple onMouseOver,onMouseOut..        |   }
+});                                                     | });
 
 myViewComponent.addButton(saveButton);
 
@@ -59,10 +59,10 @@ checkBox.getElement().getStyle().setProperty("fontFamily", "tahoma,arial,helveti
 
 // Hook up a handler to find out when it's clicked.
 checkBox.addClickHandler(new ClickHandler() {
-	@Override public void onClick(ClickEvent event) {
-		boolean value = ((CheckBox) event.getSource()).getValue();
-		// ... gui changes => model changes
-	}
+    @Override public void onClick(ClickEvent event) {
+        boolean value = ((CheckBox) event.getSource()).getValue();
+        // ... gui changes => model changes
+    }
 });
 ```
 
@@ -78,4 +78,13 @@ checkBox.addClickHandler(new ClickHandler() {
 .x-grid3-row-selected .x-grid3-row-checker, .x-grid3-hd-checker-on .x-grid3-hd-checker {
     background-position: -23px 2px;
 }
+```
+
+---
+
+#### com.gwtext.client.data.PagingMemoryProxy
+
+[fiddle.sencha](https://fiddle.sencha.com/#fiddle/8ia&view/editor)
+```java
+PagingMemoryProxy proxy = new PagingMemoryProxy(new Object[0][0]);
 ```
