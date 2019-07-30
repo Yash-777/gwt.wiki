@@ -57,7 +57,27 @@ interface MyServiceAsync {
 }
 ```
 
+```java
+package com.example.foo.client.model;
 
+public class MyServiceController {
+
+    public void myServiceMethod(final String model) {
+        MyServiceAsync service;
+        new ClientServerRequest("Form Controller - Calling MyServiceAsync.MyServiceImpl function") {
+            @Override
+            protected void doServerCall(AsyncCallback callback, int clientId) {
+                service.myMethod(model, clientId, callback);
+            }
+
+            @Override
+            protected void success(Object result) {
+                String returnMessage = (String) result;
+            }
+        }.send();
+    }
+}
+```
 ![](http://www.gwtproject.org/doc/latest/images/AnatomyOfServices.png)
 
 ----
