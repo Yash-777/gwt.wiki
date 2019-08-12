@@ -1,0 +1,58 @@
+
+#### [Overview of PL/SQL](https://docs.oracle.com/cd/B28359_01/appdev.111/b28370/overview.htm#CJAHAGEF)
+
+PL/SQL, the Oracle procedural extension of SQL, is a completely portable, high-performance transaction-processing language. 
+
+| PL/SQL Boosts Performance |
+| :--: |
+| ![](https://docs.oracle.com/cd/B28359_01/appdev.111/b28370/img/lnpls005.gif) |
+
+#### [Stored Procedures and Functions](https://docs.oracle.com/cd/B25329_01/doc/appdev.102/b25108/xedev_programs.htm)
+
+Stored procedures and functions (subprograms) can be compiled and stored in an Oracle Database XE, ready to be executed. Once compiled, it is a schema object known as a stored procedure or stored function, which can be referenced or called any number of times by multiple applications connected to Oracle Database XE. Both stored procedures and functions can accept parameters when they are executed (called). To execute a stored procedure or function, you only need to include its object name.
+
+```java
+String schemaName = ((DBDataStorage) (context.getDataStorage())).getSchema();
+
+// PROCEDURE MY_PROCEDURE(param1 IN VARCHAR2, param2 IN NUMBER, paramout IN OUT VARCHAR2);
+
+String procedureCall = "MY_PAKAGE.MY_PROCEDURE(?,?,?); ";
+String prcodureQuery = " begin "+ schemaName +"."+ procedureCall + " end;";
+
+OracleCallableStatement procedure = (OracleCallableStatement) con.prepareCall( prcodureQuery );
+procedure.setString(1, param1_Value);
+procedure.setInteger(2, param2_Value);
+
+procedure.registerOutParameter(3, OracleTypes.VARCHAR);
+procedure.execute();
+```
+
+```java
+// FUNCTION MY_FUNCTION_NAME(par1 IN VARCHAR2, par2 IN NUMBER DEFAULT NULL)  RETURN VARCHAR2
+String functionCall = "";
+String functionQuery = "begin ? := " + functionSql + " end";
+
+CallableStatement function = con.getCallableStmt( functionQuery );
+function.registerOutParameter(1, OracleTypes.VARCHAR); // Setting Return Type
+function.setDouble(2, param1_Value); // Function Parameters
+function.execute();
+
+String returnMessageFunction = function.getString(1); // Setting Return Type
+```
+
+Stored Procedure vs Functions: [Key Differences](https://www.guru99.com/subprograms-procedures-functions-pl-sql.html)
+
+| Procedure | Function |
+| :-- | :-- |
+| Used mainly to a execute certain process | Used mainly to perform some calculation |
+| Cannot call in SELECT statement | A Function that contains no DML statements can be called in SELECT statement |
+| Use OUT parameter to return the value | Use RETURN to return the value |
+| It is not mandatory to return the value | It is mandatory to return the value |
+| RETURN will simply exit the control from subprogram. | RETURN will exit the control from subprogram and also returns the value |
+| Return datatype will not be specified at the time of creation | Return datatype is mandatory at the time of creation |
+
+----
+
+#### CSS
+ * This [text will blink twice every 5 seconds](https://stackoverflow.com/a/48826299/5081877)
+ * Text with [different colors](https://stackoverflow.com/q/23569441/5081877)
