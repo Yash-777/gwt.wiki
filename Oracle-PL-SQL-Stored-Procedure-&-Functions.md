@@ -51,8 +51,11 @@ Stored Procedure vs Functions: [Key Differences](https://www.guru99.com/subprogr
 | RETURN will simply exit the control from subprogram. | RETURN will exit the control from subprogram and also returns the value |
 | Return datatype will not be specified at the time of creation | Return datatype is mandatory at the time of creation |
 
-> `Oracle.sql.Array` Object as parameter to **procedure**. [Below Example code](https://stackoverflow.com/a/7880523/5081877)
+> `Oracle.sql.Array` Object as parameter to **procedure**. [PL/SQL Collections and Records](https://docs.oracle.com/database/121/LNPLS/composites.htm#LNPLS005)
+ * [IBM Procedure Example to calculate sum of array and return result](https://www.ibm.com/support/knowledgecenter/SSEPGG_9.8.0/com.ibm.db2.luw.apdv.sqlpl.doc/doc/c0052894.html)
+ * Orcale [How to calculate two dimentional array in PL/SQL](https://asktom.oracle.com/pls/apex/f?p=100:11:0::::P11_QUESTION_ID:1590072200346072510)
 
+[Below Example code](https://stackoverflow.com/a/7880523/5081877)
 ```java
 // array sample (using a stored procedure to sum two or more numbers)
 Connection connection = dataSource.getConnection(username,password);
