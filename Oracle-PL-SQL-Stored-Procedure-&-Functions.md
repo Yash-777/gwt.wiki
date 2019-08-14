@@ -51,6 +51,27 @@ Stored Procedure vs Functions: [Key Differences](https://www.guru99.com/subprogr
 | RETURN will simply exit the control from subprogram. | RETURN will exit the control from subprogram and also returns the value |
 | Return datatype will not be specified at the time of creation | Return datatype is mandatory at the time of creation |
 
+> `Oracle.sql.Array` Object as parameter to **procedure**. [Below Example code](https://stackoverflow.com/a/7880523/5081877)
+
+```java
+// array sample (using a stored procedure to sum two or more numbers)
+Connection connection = dataSource.getConnection(username,password);
+ArrayDescriptor desc = ArrayDescriptor.createDescriptor(schemaName + "." + arrayType, connection);
+
+// first ? is the array, second ? is the result via out parameter
+String sql = "call sum_numbers(?,?)";
+CallableStatement cs = connection.prepareCall(sql);
+
+String[] args = {"5","15","25","35"}; // what to sum
+Array array = new oracle.sql.ARRAY(desc, connection, args);
+
+cs.setArray(1, array);
+cs.registerOutParameter(2, Types.INTEGER);
+cs.execute();
+int result = cs.getInt(2);
+cs.close();
+```
+
 ----
 
 #### CSS
