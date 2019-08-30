@@ -11,8 +11,10 @@ PL/SQL, the Oracle procedural extension of SQL, is a completely portable, high-p
 
 Stored procedures and functions (subprograms) can be compiled and stored in an Oracle Database XE, ready to be executed. Once compiled, it is a schema object known as a stored procedure or stored function, which can be referenced or called any number of times by multiple applications connected to Oracle Database XE. Both stored procedures and functions can accept parameters when they are executed (called). To execute a stored procedure or function, you only need to include its object name.
 
+#### [Oracle-Specific APIs](https://docs.oracle.com/cd/B28359_01/java.111/b31224/oraint.htm#BABBGDFA)
+
 ```java
-String schemaName = ((DBDataStorage) (context.getDataStorage())).getSchema();
+String schemaName = conn.getSchema();
 
 // PROCEDURE MY_PROCEDURE(param1 IN VARCHAR2, param2 IN NUMBER, paramout IN OUT VARCHAR2);
 
@@ -32,7 +34,7 @@ procedure.execute();
 String functionCall = "";
 String functionQuery = "begin ? := " + functionSql + " end";
 
-CallableStatement function = con.getCallableStmt( functionQuery );
+CallableStatement function = con.prepareCall( functionQuery );
 function.registerOutParameter(1, OracleTypes.VARCHAR); // Setting Return Type
 function.setDouble(2, param1_Value); // Function Parameters
 function.execute();
