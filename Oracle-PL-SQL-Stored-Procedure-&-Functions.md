@@ -85,6 +85,27 @@ cs.close();
 
 ----
 
+#### Oracle [CLOB](https://docs.oracle.com/javadb/10.10.1.2/ref/rrefclob.html) as String
+
+Example form [Stackoverflow post](https://stackoverflow.com/a/51614112/5081877) of [java.sql.Clob](https://docs.oracle.com/database/121/JAJDB/oracle/sql/CLOB.html)
+
+```java
+public String getCLOB_As_String(oracle.sql.CLOB clob) {
+    String clobContent = "";
+    try {
+        java.io.Reader reader = clob.getCharacterStream();
+        StringWriter writer = new java.io.StringWriter();
+        org.apache.commons.io.IOUtils.copy(reader, writer);
+        clobContent = writer.toString();
+    } catch(Exception e) {
+        
+    }
+    return clobContent;
+}
+```
+
+---
+
 #### CSS
  * This [text will blink twice every 5 seconds](https://stackoverflow.com/a/48826299/5081877)
  * Text with [different colors](https://stackoverflow.com/q/23569441/5081877)
