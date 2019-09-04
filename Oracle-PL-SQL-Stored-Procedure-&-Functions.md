@@ -18,7 +18,7 @@ String schemaName = conn.getSchema();
 
 // PROCEDURE MY_PROCEDURE(param1 IN VARCHAR2, param2 IN NUMBER, paramout IN OUT VARCHAR2);
 
-String procedureCall = "MY_PAKAGE.MY_PROCEDURE(?,?,?); ";
+String procedureCall = "MY_PAKAGE.MY_PROCEDURE(?,?,?,?); ";
 String prcodureQuery = " begin "+ schemaName +"."+ procedureCall + " end;";
 
 OracleCallableStatement procedure = (OracleCallableStatement) con.prepareCall( prcodureQuery );
@@ -26,7 +26,12 @@ procedure.setString(1, param1_Value);
 procedure.setInteger(2, param2_Value);
 
 procedure.registerOutParameter(3, OracleTypes.VARCHAR);
+procedure.registerOutParameter(4, OracleTypes.VARCHAR);
 procedure.execute();
+
+// Same index as registerOutParameter index.
+String returnCode = procedure.getString(3);
+String returnMessage = procedure.getString(4);
 ```
 
 ```java
@@ -39,7 +44,8 @@ function.registerOutParameter(1, OracleTypes.VARCHAR); // Setting Return Type
 function.setDouble(2, param1_Value); // Function Parameters
 function.execute();
 
-String returnMessageFunction = function.getString(1); // Setting Return Type
+// Same index as registerOutParameter index.
+String returnMessageFunction = function.getString(1);
 ```
 
 Stored Procedure vs Functions: [Key Differences](https://www.guru99.com/subprograms-procedures-functions-pl-sql.html)
