@@ -10,3 +10,12 @@ To handle a preflight request, you must set the appropriate `Access-Control-Allo
 
  * Java [setAccessControlHeaders(HttpServletResponse response)](https://github.com/Yash-777/AngularSpringProject/blob/master/src/main/java/com/github/controllers/LoginCheckController.java)
  * AngularJS, $http documentation. [Stackpost](https://stackoverflow.com/a/42547788/5081877)
+
+-----
+
+#### HTTP / 2’s [server push feature and working mechanism](https://medium.com/@zynpsnltrk/http-2-with-server-push-5e1f365ab449) <sup>[wiki](https://en.wikipedia.org/wiki/Push_technology)</sup>
+
+![](https://miro.medium.com/max/1279/1*ht29AQe7WFN2brulyPWuKg.jpeg)
+
+
+
