@@ -1,5 +1,7 @@
 #### [`Cookie`](https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie)
 
+[Stack Post](https://stackoverflow.com/a/59051024/5081877)
+
 ```js
 var c = 'Yash' + '=' + 'Yash-777';
 document.cookie = c; // Set the value: "Yash=Yash-777"
