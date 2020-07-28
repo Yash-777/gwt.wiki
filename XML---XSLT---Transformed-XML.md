@@ -312,3 +312,89 @@ XSI - XML Schema instance namespace, The `xsi:noNemaspaceSchemaLocation` and `xs
   </xsl:template>
 </xsl:stylesheet>
 ```
+
+---
+
+```xml
+
+NOTE: for Vlaue attribute: `value="{MessageIdentification/@v}` and for xsl:value-of select attribute: `select="MessageIdentification/@v"`
+
+XML
+<MessageIdentification v="C_20071119"/>
+<Qlty v="20.070"/>
+XSL:
+<mRID value="{MessageIdentification/@v}-Append"/>
+<mRID-ValueOf> <xsl:value-of select="MessageIdentification/@v" /> </mRID-ValueOf>
+<mRID-ConcatValueOf> <xsl:value-of select="concat('Append-',MessageIdentification/@v)" /> </mRID-ConcatValueOf>
+<mRID-ConcatTranslateValueOf> <xsl:value-of select="concat('Append-',translate(MessageIdentification/@v, '_', '-' ))" /> </mRID-ConcatTranslateValueOf>
+<mRID-Substring value="{substring(MessageIdentification/@v, 3, 2)}" />
+<mRID-SubstringBefore> <xsl:value-of select="substring-before(MessageIdentification/@v, '07')" /> </mRID-SubstringBefore>
+<quantity>
+	<!-- <xsl:value-of select="format-number(ScheduleTimeSeries[1]/Period/Interval[1]/Qty/@v,'#.##')" /> -->
+	<xsl:value-of select="format-number(Qlty/@v,'#.##')" />
+</quantity>
+
+Output:
+<mRID value="C_20071119-Append"/>
+<mRID-ValueOf>C_20071119</mRID-ValueOf>
+<mRID-ConcatValueOf>Append-C_20071119</mRID-ConcatValueOf>	
+<mRID-ConcatTranslateValueOf>Append-C-20071119</mRID-ConcatTranslateValueOf>
+<mRID-Substring value="20"/>
+<mRID-SubstringBefore>C_20</mRID-SubstringBefore>
+<quantity>2.0</quantity> <!-- <quantity 20.070>20.07</quantity> <quantity 20.0070>20.01</quantity> -->
+
+XSL:
+<!-- xsl:variable of an XLS temparary variable -->
+<xsl:variable name="TempValue" select="'A02'"/>
+<mRID-VariableValue value="{$TempValue}"/>
+<mRID-VariableValueOf> <xsl:value-of select="$TempValue" /> </mRID-VariableValueOf>
+Output:
+<mRID-VariableValue value="A02"/>
+<mRID-VariableValueOf>A02</mRID-VariableValueOf>
+
+XSL:
+<!-- xsl:attribute of an XML Element with count equals(=)/ notequals(!=) / greaterthan(&gt;) value -->
+<mRID-attributes>
+	<xsl:attribute name="attr1">
+		<xsl:value-of select="$TempValue"/>
+	</xsl:attribute>
+</mRID-attributes>
+
+<PeriodLength>
+	<xsl:attribute name="ScheduleTimeSeries-Period-Resolution">
+		<xsl:if test="count(ScheduleTimeSeries[1]/Period/Interval) = 24">
+			<!-- <xsl:value-of select="'PT60M'"/> -->
+			<xsl:value-of select="ScheduleTimeSeries[1]/Period/Resolution/@v"/>
+		</xsl:if>
+
+		<xsl:if test="count(ScheduleTimeSeries[1]/Period/Interval) &gt; 24">
+			<xsl:value-of select="'PT15M'"/>
+		</xsl:if>
+	</xsl:attribute>
+</PeriodLength>
+output:
+<mRID-attributes attr1="A02"/>
+<PeriodLength ScheduleTimeSeries-Period-Resolution="PT60M"/>
+
+XML:
+ <PeriodParams />
+XSL:
+<!-- Templates with parameters -->
+<xsl:apply-templates select="PeriodParams">
+	<xsl:with-param name="param1" select="$TempValue"/>
+	<xsl:with-param name="param2" select="'777'"/>
+</xsl:apply-templates>
+
+<xsl:template match="PeriodParams">
+	<xsl:param name="param1"/>
+	<xsl:param name="param2"/>
+
+	<templateParams>
+		<xsl:attribute name="attr1">
+			<xsl:value-of select="concat($param1,$param2)"/>
+		</xsl:attribute>
+	</templateParams>
+</xsl:template>	
+Output:
+<templateParams attr1="A02777"/>
+```
